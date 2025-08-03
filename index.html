@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caderneta do Sherlock Holmes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c1810 0%, #4a3728 100%);
+            color: #2c1810;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f3f0;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8b4513 0%, #654321 100%);
+            color: #f5f3f0;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(245,243,240,0.1)" stroke-width="2"/><path d="M30 50 L50 30 L70 50" fill="none" stroke="rgba(245,243,240,0.1)" stroke-width="2"/></svg>') no-repeat center;
+            background-size: 60px;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(245,243,240,0.2);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(245,243,240,0.3);
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #654321;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .field-group {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e0d5c7;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .field-group::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #d4af37, #b8941f);
+        }
+
+        .field-group:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .field-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #654321;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .field-label::before {
+            content: '🔍';
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 2px solid #e0d5c7;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            resize: vertical;
+            background: #fefdfb;
+            color: #2c1810;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            background: #ffffff;
+        }
+
+        textarea::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .solution-item {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e0d5c7;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .solution-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .solution-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #654321;
+            font-size: 1.1rem;
+        }
+
+        .solution-textarea {
+            min-height: 60px;
+        }
+
+        .save-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .solutions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .logo {
+                position: static;
+                display: inline-block;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .save-btn {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animação de entrada */
+        .field-group {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Efeito de papel vintage */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SP25<br>GROW</div>
+            <h1>Caderneta do Sherlock Holmes</h1>
+            <div class="subtitle">Anotações gerais</div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">🏃‍♂️ Pistas</div>
+                <div class="grid">
+                    <div class="field-group">
+                        <div class="field-label">Farmácia</div>
+                        <textarea id="farmacia" placeholder="Anote suas observações sobre a farmácia..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Parque</div>
+                        <textarea id="parque" placeholder="Anote suas observações sobre o parque..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Banco</div>
+                        <textarea id="banco" placeholder="Anote suas observações sobre o banco..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Teatro</div>
+                        <textarea id="teatro" placeholder="Anote suas observações sobre o teatro..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Docas</div>
+                        <textarea id="docas" placeholder="Anote suas observações sobre as docas..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Bar</div>
+                        <textarea id="bar" placeholder="Anote suas observações sobre o bar..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Hotel</div>
+                        <textarea id="hotel" placeholder="Anote suas observações sobre o hotel..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Livraria</div>
+                        <textarea id="livraria" placeholder="Anote suas observações sobre a livraria..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Chaveiro</div>
+                        <textarea id="chaveiro" placeholder="Anote suas observações sobre o chaveiro..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Casa de Penhores</div>
+                        <textarea id="casa_penhores" placeholder="Anote suas observações sobre a casa de penhores..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Museu</div>
+                        <textarea id="museu" placeholder="Anote suas observações sobre o museu..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Estação de Carruagens</div>
+                        <textarea id="estacao_carruagens" placeholder="Anote suas observações sobre a estação de carruagens..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Charutaria</div>
+                        <textarea id="charutaria" placeholder="Anote suas observações sobre a charutaria..."></textarea>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-label">Scotland Yard</div>
+                        <textarea id="scotland_yard" placeholder="Anote suas observações sobre Scotland Yard..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">💡 Soluções</div>
+                <div class="solutions-grid">
+                    <div class="solution-item">
+                        <div class="solution-label">a)</div>
+                        <textarea id="solucao_a" class="solution-textarea" placeholder="Solução A..."></textarea>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-label">b)</div>
+                        <textarea id="solucao_b" class="solution-textarea" placeholder="Solução B..."></textarea>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-label">c)</div>
+                        <textarea id="solucao_c" class="solution-textarea" placeholder="Solução C..."></textarea>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-label">d)</div>
+                        <textarea id="solucao_d" class="solution-textarea" placeholder="Solução D..."></textarea>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-label">e)</div>
+                        <textarea id="solucao_e" class="solution-textarea" placeholder="Solução E..."></textarea>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-label">f)</div>
+                        <textarea id="solucao_f" class="solution-textarea" placeholder="Solução F..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 1975, 2016 Jay Moriarty
+            </div>
+        </div>
+    </div>
+
+    <button class="save-btn" onclick="saveData()">💾 Salvar</button>
+
+    <script>
+        // Salvar dados no armazenamento local (simulado com variáveis)
+        let savedData = {};
+
+        // IDs de todos os campos
+        const fieldIds = [
+            'farmacia', 'parque', 'banco', 'teatro', 'docas', 'bar', 
+            'hotel', 'livraria', 'chaveiro', 'casa_penhores', 'museu', 
+            'estacao_carruagens', 'charutaria', 'scotland_yard',
+            'solucao_a', 'solucao_b', 'solucao_c', 'solucao_d', 'solucao_e', 'solucao_f'
+        ];
+
+        // Função para salvar dados
+        function saveData() {
+            fieldIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    savedData[id] = element.value;
+                }
+            });
+            
+            // Mostrar feedback de salvamento
+            const saveBtn = document.querySelector('.save-btn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '✅ Salvo!';
+            saveBtn.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+            
+            setTimeout(() => {
+                saveBtn.innerHTML = originalText;
+                saveBtn.style.background = 'linear-gradient(135deg, #d4af37 0%, #b8941f 100%)';
+            }, 2000);
+
+            console.log('Dados salvos:', savedData);
+        }
+
+        // Função para carregar dados (simulada)
+        function loadData() {
+            fieldIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element && savedData[id]) {
+                    element.value = savedData[id];
+                }
+            });
+        }
+
+        // Salvar automaticamente quando o usuário digita (com debounce)
+        let saveTimeout;
+        fieldIds.forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.addEventListener('input', () => {
+                    clearTimeout(saveTimeout);
+                    saveTimeout = setTimeout(() => {
+                        savedData[id] = element.value;
+                    }, 1000);
+                });
+            }
+        });
+
+        // Função para exportar dados como JSON
+        function exportData() {
+            const dataStr = JSON.stringify(savedData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'caderneta_sherlock_holmes.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Função para importar dados
+        function importData(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        savedData = importedData;
+                        loadData();
+                        alert('Dados importados com sucesso!');
+                    } catch (error) {
+                        alert('Erro ao importar dados. Verifique se o arquivo está correto.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // Adicionar atalhos de teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 's') {
+                    e.preventDefault();
+                    saveData();
+                }
+            }
+        });
+
+        // Carregar dados ao inicializar
+        window.addEventListener('load', loadData);
+
+        // Adicionar animação aos elementos quando entram na viewport
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos os field-groups
+        document.querySelectorAll('.field-group, .solution-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
